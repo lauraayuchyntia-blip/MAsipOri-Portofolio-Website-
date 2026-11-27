@@ -49,10 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ── 3. LOAD AVATAR PROFIL ── */
   loadAvatars();
 
-  /* ── 4. STATS ── */
-  updateStats();
-
-  /* ── 5. RIPPLE EFFECT ── */
+  /* ── 4. RIPPLE EFFECT ── */
   initRipple();
 
   /* ── 6. KEYBOARD ACCESSIBILITY ── */

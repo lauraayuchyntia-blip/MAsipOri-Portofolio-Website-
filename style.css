@@ -323,50 +323,6 @@ body {
   margin-top: .15rem;
 }
 
-/* Stats row */
-.stats-row {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: .7rem 1.4rem;
-  width: 100%;
-  max-width: 320px;
-  justify-content: center;
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .15rem;
-  flex: 1;
-}
-
-.stat-num {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1;
-}
-
-.stat-label {
-  font-size: .68rem;
-  color: var(--muted);
-  letter-spacing: .03em;
-  text-transform: uppercase;
-}
-
-.stat-divider {
-  width: 1px;
-  height: 32px;
-  background: var(--border);
-  margin: 0 .5rem;
-  flex-shrink: 0;
-}
 
 /* ══ SECTION BLOCKS ══ */
 .section-block {
@@ -512,9 +468,19 @@ body {
 .card__icon--brand img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
-  border-radius: var(--radius-xs);
+  border-radius: 50%;
+  max-width: 100%;
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  max-width: 100%;
 }
 
 .profile-pic {
@@ -723,6 +689,13 @@ body {
 .footer-links a:hover {
   color: var(--text);
   transform: translateY(-2px);
+}
+
+.footer-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .footer-copy {
