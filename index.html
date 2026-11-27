@@ -1,151 +1,270 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MAsipOri</title>
+  <meta name="description" content="MAsipOri — Content Creator YouTube & TikTok. Subscribe sekarang!" />
+  <meta property="og:title" content="MAsipOri | Content Creator" />
+  <meta property="og:description" content="YouTube & TikTok Content Creator. Subscribe & follow!" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0F" />
+  <title>MAsipOri | Creator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+  <!-- Background effects -->
   <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Theme toggle -->
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle tema" title="Ganti tema">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+  </button>
 
   <main class="container">
 
     <!-- ───── HERO ───── -->
-    <header class="hero">
-      <div class="avatar-ring" aria-hidden="true"></div>
-      <h1 class="brand-name">MAsipOri</h1>
-      <p class="tagline">Creator</p>
+    <header class="hero" role="banner">
+      <!-- Avatar dengan gradient ring -->
+      <div class="avatar-wrap">
+        <div class="avatar-ring-outer" aria-hidden="true"></div>
+        <div class="avatar-container">
+          <img
+            id="hero-avatar"
+            class="avatar-img"
+            src="https://unavatar.io/youtube/@MAsipOri"
+            alt="MAsipOri profile picture"
+            width="100"
+            height="100"
+            onerror="handleAvatarError(this)"
+          />
+          <div class="avatar-fallback" id="avatar-fallback" aria-hidden="true">
+            <span>M</span>
+          </div>
+        </div>
+        <!-- Online badge -->
+        <div class="avatar-badge" aria-label="Aktif" title="Aktif"></div>
+      </div>
+
+      <!-- Nama & bio -->
+      <div class="hero-text">
+        <h1 class="brand-name">MAsipOri</h1>
+        <p class="tagline">
+          <span class="tagline-icon">🎬</span>
+          Content Creator · YouTube & TikTok
+        </p>
+        <p class="bio">Konten original, authentic, dan seru! Subscribe & follow biar nggak ketinggalan.</p>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row" id="statsRow" aria-label="Statistik channel">
+        <div class="stat-item">
+          <span class="stat-num" id="statYT">—</span>
+          <span class="stat-label">YouTube</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="statTT">—</span>
+          <span class="stat-label">TikTok</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="statDonate">❤️</span>
+          <span class="stat-label">Support</span>
+        </div>
+      </div>
     </header>
 
-    <!-- ───── LINK CARDS ───── -->
-    <section class="links" aria-label="Social & Donate Links">
+    <!-- ───── SECTION: KONTEN UTAMA ───── -->
+    <section class="section-block" aria-labelledby="social-heading">
+      <h2 class="section-title" id="social-heading">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Ikuti Aku
+      </h2>
 
-      <!-- ══════════════════════════════════════
-           YOUTUBE
-           Isi username di script.js → USERNAMES.youtube
-           Contoh: youtube: "NamaChannelKamu"  (tanpa @)
-           ══════════════════════════════════════ -->
-      <a href="#LINK_YOUTUBE_KAMU_DI_SINI"
-         class="card card--youtube"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-label="YouTube">
-        <span class="card__icon card__icon--avatar">
-          <!-- Foto profil diisi otomatis oleh script.js -->
-          <img id="yt-avatar"
-               class="profile-pic"
-               src=""
-               alt="YouTube"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
-          <!-- Fallback SVG kalau foto gagal load -->
-          <span class="icon-fallback" style="display:none">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
+      <div class="links" role="list">
+
+        <!-- YOUTUBE -->
+        <a href="https://youtube.com/@masipori"
+           class="card card--youtube animate-in"
+           style="--delay: 0"
+           target="_blank"
+           rel="noopener noreferrer"
+           role="listitem"
+           aria-label="YouTube channel MAsipOri">
+          <span class="card__icon card__icon--avatar">
+            <img id="yt-avatar"
+                 class="profile-pic"
+                 src="https://unavatar.io/youtube/@MAsipOri"
+                 alt="YouTube"
+                 loading="lazy"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <span class="icon-fallback" style="display:none">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </span>
           </span>
-        </span>
-        <span class="card__text">
-          <strong class="card__platform">YouTube</strong>
-          <span class="card__sub"></span>
-        </span>
-        <span class="card__arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <!-- ══════════════════════════════════════
-           TIKTOK
-           Isi username di script.js → USERNAMES.tiktok
-           Contoh: tiktok: "NamaAkunKamu"  (tanpa @)
-           ══════════════════════════════════════ -->
-      <a href="#LINK_TIKTOK_KAMU_DI_SINI"
-         class="card card--tiktok"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-label="TikTok">
-        <span class="card__icon card__icon--avatar">
-          <!-- Foto profil diisi otomatis oleh script.js -->
-          <img id="tt-avatar"
-               class="profile-pic"
-               src=""
-               alt="TikTok"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
-          <!-- Fallback SVG kalau foto gagal load -->
-          <span class="icon-fallback" style="display:none">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.74a4.85 4.85 0 0 1-1.02-.05z"/>
-            </svg>
+          <span class="card__text">
+            <strong class="card__platform">YouTube</strong>
+            <span class="card__sub">Subscribe & tonton video terbaru</span>
           </span>
-        </span>
-        <span class="card__text">
-          <strong class="card__platform">TikTok</strong>
-          <span class="card__sub"></span>
-        </span>
-        <span class="card__arrow" aria-hidden="true">↗</span>
-      </a>
+          <span class="card__badge card__badge--yt">Subscribe</span>
+          <span class="card__arrow" aria-hidden="true">↗</span>
+        </a>
 
-      <!-- ══════════════════════════════════════
-           SAWERIA (Donate 1)
-           Isi link di script.js → LINKS.donate1
-           ══════════════════════════════════════ -->
-      <a href="#LINK_DONATE_1_KAMU_DI_SINI"
-         class="card card--donate1"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-label="Saweria">
-        <span class="card__icon card__icon--brand card__icon--saweria">
-          <!-- Logo Saweria asli via Clearbit -->
-          <img src="https://logo.clearbit.com/saweria.co"
-               alt="Saweria"
-               class="brand-logo"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
-          <!-- Fallback teks -->
-          <span class="icon-fallback icon-fallback--text" style="display:none">S</span>
-        </span>
-        <span class="card__text">
-          <strong class="card__platform">Saweria</strong>
-          <span class="card__sub"></span>
-        </span>
-        <span class="card__arrow" aria-hidden="true">↗</span>
-      </a>
+        <!-- TIKTOK -->
+        <a href="https://www.tiktok.com/@masiporigin"
+           class="card card--tiktok animate-in"
+           style="--delay: 1"
+           target="_blank"
+           rel="noopener noreferrer"
+           role="listitem"
+           aria-label="TikTok account MAsipOri">
+          <span class="card__icon card__icon--avatar">
+            <img id="tt-avatar"
+                 class="profile-pic"
+                 src="https://unavatar.io/tiktok/masiporigin"
+                 alt="TikTok"
+                 loading="lazy"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <span class="icon-fallback" style="display:none">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.74a4.85 4.85 0 0 1-1.02-.05z"/>
+              </svg>
+            </span>
+          </span>
+          <span class="card__text">
+            <strong class="card__platform">TikTok</strong>
+            <span class="card__sub">Follow & tonton short video</span>
+          </span>
+          <span class="card__badge card__badge--tt">Follow</span>
+          <span class="card__arrow" aria-hidden="true">↗</span>
+        </a>
 
-      <!-- ══════════════════════════════════════
-           TRAKTEER (Donate 2)
-           Isi link di script.js → LINKS.donate2
-           ══════════════════════════════════════ -->
-      <a href="#LINK_DONATE_2_KAMU_DI_SINI"
-         class="card card--donate2"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-label="Trakteer">
-        <span class="card__icon card__icon--brand card__icon--trakteer">
-          <!-- Logo Trakteer asli via Clearbit -->
-          <img src="https://logo.clearbit.com/trakteer.id"
-               alt="Trakteer"
-               class="brand-logo"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
-          <!-- Fallback teks -->
-          <span class="icon-fallback icon-fallback--text" style="display:none">T</span>
-        </span>
-        <span class="card__text">
-          <strong class="card__platform">Trakteer</strong>
-          <span class="card__sub"></span>
-        </span>
-        <span class="card__arrow" aria-hidden="true">↗</span>
-      </a>
-
+      </div>
     </section>
 
-    <footer class="footer">
-      <p>© 2025 MAsipOri</p>
+    <!-- ───── SECTION: DUKUNG AKU ───── -->
+    <section class="section-block" aria-labelledby="donate-heading">
+      <h2 class="section-title" id="donate-heading">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        Dukung Konten
+      </h2>
+
+      <div class="links" role="list">
+
+        <!-- SAWERIA -->
+        <a href="https://saweria.co/MasipOri"
+           class="card card--donate1 animate-in"
+           style="--delay: 2"
+           target="_blank"
+           rel="noopener noreferrer"
+           role="listitem"
+           aria-label="Donasi lewat Saweria">
+          <span class="card__icon card__icon--brand card__icon--saweria">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="60" rx="12" fill="#FF6B00"/>
+              <text x="30" y="40" text-anchor="middle" fill="white" font-size="28" font-family="Arial Black, sans-serif" font-weight="900">S</text>
+            </svg>
+          </span>
+          <span class="card__text">
+            <strong class="card__platform">Saweria</strong>
+            <span class="card__sub">Traktir kopi buat semangat bikin konten ☕</span>
+          </span>
+          <span class="card__badge card__badge--saw">Donate</span>
+          <span class="card__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- TRAKTEER -->
+        <a href="https://trakteer.id/MAsipOri/gift"
+           class="card card--donate2 animate-in"
+           style="--delay: 3"
+           target="_blank"
+           rel="noopener noreferrer"
+           role="listitem"
+           aria-label="Donasi lewat Trakteer">
+          <span class="card__icon card__icon--brand card__icon--trakteer">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="60" rx="12" fill="#E83737"/>
+              <text x="30" y="40" text-anchor="middle" fill="white" font-size="28" font-family="Arial Black, sans-serif" font-weight="900">T</text>
+            </svg>
+          </span>
+          <span class="card__text">
+            <strong class="card__platform">Trakteer</strong>
+            <span class="card__sub">Support creator favorit kamu 🎁</span>
+          </span>
+          <span class="card__badge card__badge--trk">Trakteer</span>
+          <span class="card__arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ───── SECTION: LATEST VIDEO ───── -->
+    <section class="section-block" id="latestVideoSection" style="display:none" aria-labelledby="video-heading">
+      <h2 class="section-title" id="video-heading">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+        </svg>
+        Video Terbaru
+      </h2>
+      <div class="video-card" id="latestVideo">
+        <div class="video-thumb-wrap">
+          <img id="videoThumb" class="video-thumb" src="" alt="Video terbaru" loading="lazy" />
+          <div class="video-play-btn" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <p class="video-title" id="videoTitle">Loading...</p>
+          <span class="video-meta" id="videoMeta"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── FOOTER ───── -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-links">
+        <a href="https://youtube.com/@masipori" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
+          </svg>
+        </a>
+        <a href="https://www.tiktok.com/@masiporigin" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.74a4.85 4.85 0 0 1-1.02-.05z"/>
+          </svg>
+        </a>
+      </div>
+      <p class="footer-copy">© 2025 MAsipOri · Made with ❤️</p>
+      <p class="footer-tagline">Konten Original, Vibes Asli 🔥</p>
     </footer>
 
   </main>
 
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
   <script src="script.js"></script>
 </body>
-  </html>
-  
+</html>
